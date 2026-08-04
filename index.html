@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi & Simulasi HPP & BEP - Kewirausahaan</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === Variabel Warna & Font === */
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --secondary: #10B981;
+            --bg-color: #F3F4F6;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === Header / Hero Section === */
+        header {
+            background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* === Grid Materi === */
+        .materi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .formula-box {
+            background: #EEF2FF;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 600;
+            color: #3730A3;
+            text-align: center;
+        }
+
+        /* === Simulasi Section === */
+        .simulasi-section {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .simulasi-section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .simulasi-section > p {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-hitung {
+            width: 100%;
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-hitung:hover {
+            background: #059669;
+        }
+
+        /* === Results Section === */
+        .results {
+            background: #F9FAFB;
+            padding: 25px;
+            border-radius: 15px;
+            border: 2px dashed #D1D5DB;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-item span {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .result-item strong {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Materi & Simulasi Kewirausahaan</h1>
+            <p>Pahami cara menghitung Harga Pokok Produksi (HPP) dan Break Even Point (BEP) untuk bisnismu!</p>
+        </header>
+
+        <!-- Materi Section -->
+        <div class="materi-grid">
+            <div class="card">
+                <h2>Apa itu HPP?</h2>
+                <p><strong>Harga Pokok Produksi (HPP)</strong> adalah seluruh biaya yang dikeluarkan oleh perusahaan untuk membuat suatu produk/jasa. Menghitung HPP sangat penting agar kita tidak salah menentukan harga jual.</p>
+                <div class="formula-box">
+                    HPP/Unit = Total Biaya Produksi / Jumlah Produk
+                </div>
+                <p>Total biaya produksi terdiri dari <strong>Biaya Tetap (Fixed Cost)</strong> yang tidak berubah (contoh: sewa tempat, gaji karyawan) dan <strong>Biaya Variabel</strong> yang berubah sesuai jumlah produksi (contoh: bahan baku, kemasan).</p>
+            </div>
+
+            <div class="card" style="border-top-color: var(--secondary);">
+                <h2 style="color: var(--secondary);">Apa itu BEP?</h2>
+                <p><strong>Break Even Point (BEP)</strong> adalah Titik Impas (Balik Modal), di mana pendapatan yang diterima sama persis dengan modal yang dikeluarkan. Bisnis tidak untung, tapi juga tidak rugi.</p>
+                <div class="formula-box" style="background: #D1FAE5; color: #065F46;">
+                    BEP (Unit) = Biaya Tetap / (Harga Jual - Biaya Variabel per Unit)
+                </div>
+                <p>Dengan mengetahui BEP, kamu bisa menargetkan harus menjual berapa produk dalam sebulan agar bisnismu bisa mulai mendapatkan keuntungan.</p>
+            </div>
+        </div>
+
+        <!-- Simulasi Maya Section -->
+        <div class="simulasi-section">
+            <h2>💻 Simulasi Maya HPP & BEP</h2>
+            <p>Masukkan angka estimasi bisnis kamu di bawah ini, dan sistem akan menghitung target BEP secara otomatis.</p>
+
+            <div class="calculator-grid">
+                <!-- Kolom Input -->
+                <div class="inputs">
+                    <div class="input-group">
+                        <label for="biayaTetap">Total Biaya Tetap (Rp)</label>
+                        <input type="number" id="biayaTetap" placeholder="Contoh: 1000000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="biayaVariabel">Total Biaya Variabel (Rp)</label>
+                        <input type="number" id="biayaVariabel" placeholder="Contoh: 500000" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label for="jumlahProduksi">Rencana Jumlah Produksi (Unit)</label>
+                        <input type="number" id="jumlahProduksi" placeholder="Contoh: 100" min="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="hargaJual">Rencana Harga Jual per Unit (Rp)</label>
+                        <input type="number" id="hargaJual" placeholder="Contoh: 25000" min="1">
+                    </div>
+                    <button class="btn-hitung" onclick="hitungSimulasi()">Hitung Target Bisnismu!</button>
+                </div>
+
+                <!-- Kolom Hasil -->
+                <div class="results">
+                    <div class="result-item">
+                        <span>HPP per Unit (Modal per barang)</span>
+                        <strong id="resHpp">Rp 0</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>BEP Unit (Harus jual berapa barang agar balik modal?)</span>
+                        <strong id="resBepUnit" style="color: var(--secondary);">0 Unit</strong>
+                    </div>
+                    <div class="result-item">
+                        <span>BEP Rupiah (Target omset agar balik modal)</span>
+                        <strong id="resBepRupiah" style="color: var(--secondary);">Rp 0</strong>
+                    </div>
+                    <div class="result-item" style="background: #FEF3C7; padding: 10px; border-radius: 8px; margin-top: 15px;">
+                        <span style="color: #92400E; margin:0;"><strong>Kesimpulan Sistem:</strong></span>
+                        <p id="resKesimpulan" style="font-size: 0.9rem; color: #92400E; margin-top: 5px;">Silakan masukkan data terlebih dahulu untuk melihat analisis kelayakan harga jualmu.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            &copy; 2026 Modul Pembelajaran Prakarya dan Kewirausahaan. Didesain untuk kemudahan belajar siswa.
+        </footer>
+    </div>
+
+    <!-- JavaScript untuk Logika Simulasi -->
+    <script>
+        // Fungsi untuk format angka ke Rupiah
+        const formatRupiah = (angka) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(angka);
+        }
+
+        function hitungSimulasi() {
+            // Mengambil nilai dari input
+            const fc = parseFloat(document.getElementById('biayaTetap').value) || 0;
+            const vc = parseFloat(document.getElementById('biayaVariabel').value) || 0;
+            const unit = parseFloat(document.getElementById('jumlahProduksi').value) || 0;
+            const price = parseFloat(document.getElementById('hargaJual').value) || 0;
+
+            // Validasi Input
+            if(unit <= 0) {
+                alert("Jumlah produksi harus lebih dari 0");
+                return;
+            }
+
+            // 1. Hitung HPP
+            const totalBiayaProduksi = fc + vc;
+            const hppPerUnit = totalBiayaProduksi / unit;
+            
+            // 2. Hitung Biaya Variabel per Unit (VCu)
+            const vcPerUnit = vc / unit;
+
+            // 3. Hitung BEP
+            // BEP Unit = FC / (Harga Jual - Variabel Cost per unit)
+            const marginKontribusi = price - vcPerUnit;
+            let bepUnit = 0;
+            let bepRupiah = 0;
+            let kesimpulan = "";
+
+            if (marginKontribusi <= 0) {
+                bepUnit = "Tidak Terhingga";
+                bepRupiah = "Tidak Terhingga";
+                kesimpulan = "⚠️ <strong>RUGI PASTI:</strong> Harga jualmu (Rp" + price + ") lebih kecil atau sama dengan biaya variabel per unit (Rp" + vcPerUnit + "). Kamu harus menaikkan harga jual atau menekan biaya bahan baku!";
+            } else {
+                bepUnit = Math.ceil(fc / marginKontribusi); // Dibulatkan ke atas karena tidak ada barang setengah
+                bepRupiah = bepUnit * price;
+
+                if (price <= hppPerUnit) {
+                    kesimpulan = "⚠️ <strong>HATI-HATI:</strong> Harga jualmu di bawah atau sama dengan HPP per unit (modal). Kamu tidak akan untung jika jumlah produksimu tetap segini. Coba naikkan harga jualmu di atas " + formatRupiah(hppPerUnit) + "!";
+                } else {
+                    kesimpulan = "✅ <strong>LAYAK:</strong> Bisnismu aman! Kamu hanya perlu menjual <strong>" + bepUnit + " unit</strong> untuk balik modal. Sisa produk dari total " + unit + " unit adalah keuntungan bersihmu!";
+                }
+            }
+
+            // Menampilkan Hasil ke DOM
+            document.getElementById('resHpp').innerText = formatRupiah(hppPerUnit);
+            document.getElementById('resBepUnit').innerText = (bepUnit === "Tidak Terhingga") ? bepUnit : bepUnit + " Unit";
+            document.getElementById('resBepRupiah').innerText = (bepRupiah === "Tidak Terhingga") ? bepRupiah : formatRupiah(bepRupiah);
+            document.getElementById('resKesimpulan').innerHTML = kesimpulan;
+        }
+    </script>
+</body>
+</html>
